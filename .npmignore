@@ -1,0 +1,10 @@
+test/
+*.tgz
+.DS_Store
+.git/
+.github/
+.idea/
+.vscode/
+npm-debug.log*
+CONTRIBUTING.md
+docs/copiar-para-repo.md
