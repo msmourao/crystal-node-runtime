@@ -1,6 +1,6 @@
 {
   "name": "@crystal-node/runtime",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Runtimes Node para relatórios migrados do Crystal Reports: controllers, funções Crystal, engines PDF (devbox, puppeteer, wkhtmltopdf, weasyprint) e rotas automáticas *Report.",
   "license": "MIT",
   "author": {
@@ -82,7 +82,7 @@
     "express": ">=4",
     "pdf-lib": ">=1.17",
     "puppeteer": ">=19",
-    "vash": ">=1.20"
+    "vash": ">=0.12.4"
   },
   "peerDependenciesMeta": {
     "express": {

@@ -93,7 +93,7 @@ Nada é obrigatório no `package.json` da sua app além do próprio runtime — 
 | Pacote | Quando | Links |
 |---|---|---|
 | [`express`](https://www.npmjs.com/package/express) `>=4` | `mountReportRoutes` / `createReportRouter` | peer opcional |
-| [`vash`](https://www.npmjs.com/package/vash) `>=1.20` | Puppeteer, wkhtmltopdf, WeasyPrint (templates) | peer opcional |
+| [`vash`](https://www.npmjs.com/package/vash) `>=0.12.4` | Puppeteer, wkhtmltopdf, WeasyPrint (templates) | peer opcional |
 | [`puppeteer`](https://www.npmjs.com/package/puppeteer) `>=19` | engine Puppeteer | peer opcional |
 | [`pdf-lib`](https://www.npmjs.com/package/pdf-lib) `>=1.17` | merge/suppress de chrome por página | peer opcional |
 
