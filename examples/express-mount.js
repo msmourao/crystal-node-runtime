@@ -2,16 +2,14 @@
  * Exemplo minimo: monta automaticamente todas as pastas *Report sob ./reports.
  *
  * Dependencias:
- *   npm install express @crystal-node/runtime
- *
- * Cada controller.js dentro de *Report escolhe o proprio engine PDF
- * (ver examples/sample-controller.js e docs/engines-pdf.md).
+ *   npm install express @crystal-node/routes
+ *   # ou: npm install express @crystal-node/runtime
  */
 'use strict';
 
 const path = require('path');
 const express = require('express');
-const { mountReportRoutes, discoverReportRoutes } = require('@crystal-node/runtime');
+const { mountReportRoutes, discoverReportRoutes } = require('@crystal-node/routes');
 
 const app = express();
 app.use(express.json({ limit: '20mb' }));

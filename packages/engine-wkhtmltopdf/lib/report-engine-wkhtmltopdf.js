@@ -51,7 +51,7 @@ function ensureUtf8Meta(html) {
 
 function loadPdfChromeSuppress() {
     try {
-        return require('./pdf-chrome-suppress');
+        return require('@crystal-node/core/pdf-chrome-suppress');
     } catch (e) {
         try {
             return require('@crystal-node/runtime/pdf-chrome-suppress');

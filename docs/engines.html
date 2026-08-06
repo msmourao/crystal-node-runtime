@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Engines PDF · CrystalNode Runtime</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="index.html">Crystal<span>Node</span> Runtime</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Início</a></li>
+        <li><a href="instalacao.html">Instalação</a></li>
+        <li><a href="pacotes.html">Pacotes</a></li>
+        <li><a href="engines.html">Engines</a></li>
+        <li><a href="rotas.html">Rotas</a></li>
+        <li><a href="publicacao.html">Publicação npm</a></li>
+        <li><a href="https://github.com/sponsors/msmourao">Sponsor</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="wrap prose section">
+    <h1 style="font-family:var(--font-display);letter-spacing:-0.02em;margin:2.5rem 0 0.5rem;">Engines PDF</h1>
+    <p>API comum: <code>renderReportPdf(model, res, { reportDir, pdf })</code>. Troque só o pacote do engine.</p>
+
+    <table>
+      <thead>
+        <tr><th>Engine</th><th>Pacote</th><th>Quando usar</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Puppeteer</td>
+          <td><code>@crystal-node/engine-puppeteer</code></td>
+          <td>Apps Node genéricas; melhor fidelidade CSS moderna</td>
+        </tr>
+        <tr>
+          <td>wkhtmltopdf</td>
+          <td><code>@crystal-node/engine-wkhtmltopdf</code></td>
+          <td>Ambientes com binário wkhtml já padronizado</td>
+        </tr>
+        <tr>
+          <td>WeasyPrint</td>
+          <td><code>@crystal-node/engine-weasyprint</code></td>
+          <td>Pipeline Python / CSS paged media</td>
+        </tr>
+        <tr>
+          <td>Devbox</td>
+          <td><code>@crystal-node/engine-devbox</code></td>
+          <td>Framework com <code>res.pdf</code></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Exemplo Puppeteer</h2>
+<pre><code>const reportEngine = require('@crystal-node/engine-puppeteer');
+// equivalente via meta-pacote:
+// const { reportEnginePuppeteer } = require('@crystal-node/runtime');
+
+await reportEngine.renderReportPdf(model, res, {
+  reportDir: __dirname,
+  pdf: {
+    marginTop: 28,
+    marginBottom: 14,
+    marginLeft: 0,
+    marginRight: 0,
+    pageWidth: '215.9mm',
+    pageHeight: '279.4mm'
+  }
+});</code></pre>
+
+    <p>Guia técnico adicional (markdown no repo): <a href="engines-pdf.md">engines-pdf.md</a>.</p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>MIT · Marcelo Mourão</span>
+      <span><a href="instalacao.html">Voltar à instalação</a></span>
+    </div>
+  </footer>
+  <script src="assets/site.js"></script>
+</body>
+</html>

@@ -72,7 +72,7 @@ async function renderReportPdf(model, res, options) {
 
     // Chrome com data-cr-suppress-if + marginTopFirstPage: delegar ao engine wkhtml (faixas + merge).
     try {
-        const chrome = require('./pdf-chrome-suppress');
+        const chrome = require('@crystal-node/core/pdf-chrome-suppress');
         const headerPath = path.join(reportDir, 'report_header.html');
         const headerPeek = fs.existsSync(headerPath) ? fs.readFileSync(headerPath, 'utf8') : '';
         const first = pdfIn.marginTopFirstPage;
@@ -80,7 +80,7 @@ async function renderReportPdf(model, res, options) {
             && first != null && first !== ''
             && String(first) !== String(pdfIn.marginTop);
         if (needsPerPage) {
-            return require('./report-engine-wkhtmltopdf').renderReportPdf(model, res, opts);
+            return require('@crystal-node/engine-wkhtmltopdf').renderReportPdf(model, res, opts);
         }
     } catch (e) {
         /* fallback res.pdf */

@@ -58,6 +58,9 @@ const reportEngine = require('@crystal-node/runtime/report-engine-devbox');
 | `vash` | pacote npm | `npm install vash` | https://www.npmjs.com/package/vash |
 
 ```bash
+# individual
+npm install @crystal-node/engine-puppeteer @crystal-node/controller puppeteer vash
+# ou meta-pacote
 npm install @crystal-node/runtime puppeteer vash
 ```
 
@@ -101,7 +104,8 @@ Artefatos em `<reportDir>/puppeteer-debug/<timestamp>/`.
 | `vash` | pacote npm | `npm install vash` | https://www.npmjs.com/package/vash |
 
 ```bash
-npm install @crystal-node/runtime vash
+npm install @crystal-node/engine-wkhtmltopdf @crystal-node/controller vash
+# ou: npm install @crystal-node/runtime vash
 # + instalar o binário wkhtmltopdf no sistema
 ```
 
@@ -155,16 +159,16 @@ await reportEngine.renderReportPdf(model, res, {
 A troca é só o `require` — o restante do controller permanece igual:
 
 ```js
-// Devbox
+// Pacotes individuais (recomendado)
+const reportEngine = require('@crystal-node/engine-devbox/report-engine-devbox');
+const reportEngine = require('@crystal-node/engine-puppeteer');
+const reportEngine = require('@crystal-node/engine-wkhtmltopdf');
+const reportEngine = require('@crystal-node/engine-weasyprint');
+
+// Ou via meta-pacote / subpaths (compat 1.0)
 const reportEngine = require('@crystal-node/runtime/report-engine-devbox');
-
-// ou Puppeteer
 const reportEngine = require('@crystal-node/runtime/report-engine-puppeteer');
-
-// ou wkhtmltopdf
 const reportEngine = require('@crystal-node/runtime/report-engine-wkhtmltopdf');
-
-// ou WeasyPrint
 const reportEngine = require('@crystal-node/runtime/report-engine-weasyprint');
 ```
 

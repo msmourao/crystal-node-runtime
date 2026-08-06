@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CrystalNode Runtime</title>
+  <meta name="description" content="Runtimes Node.js para relatórios migrados do Crystal Reports — pacotes npm @crystal-node/*.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="index.html">Crystal<span>Node</span> Runtime</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Início</a></li>
+        <li><a href="instalacao.html">Instalação</a></li>
+        <li><a href="pacotes.html">Pacotes</a></li>
+        <li><a href="engines.html">Engines</a></li>
+        <li><a href="rotas.html">Rotas</a></li>
+        <li><a href="publicacao.html">Publicação npm</a></li>
+        <li><a href="https://github.com/sponsors/msmourao">Sponsor</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero wrap">
+      <h1>CrystalNode Runtime</h1>
+      <p class="lede">
+        Pacotes npm para rodar relatórios migrados do Crystal Reports em Node.js —
+        controllers, helpers Vash, engines PDF e rotas automáticas <code>*Report</code>.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="instalacao.html">Como instalar</a>
+        <a class="btn btn-ghost" href="pacotes.html">Ver pacotes</a>
+        <a class="btn btn-ghost" href="https://www.npmjs.com/package/@crystal-node/runtime">npm</a>
+      </div>
+    </section>
+
+    <section class="section wrap">
+      <h2>Escolha o tamanho da instalação</h2>
+      <p>
+        Use o meta-pacote completo ou só o engine que precisa.
+        Dependências internas (<code>core</code>, etc.) são puxadas automaticamente.
+      </p>
+      <div class="package-grid">
+        <article class="package">
+          <div class="tag">Completo</div>
+          <h3>@crystal-node/runtime</h3>
+          <p>Um install com tudo (API compatível com 1.0). Ideal para começar rápido.</p>
+        </article>
+        <article class="package">
+          <div class="tag">Enxuto</div>
+          <h3>@crystal-node/engine-*</h3>
+          <p>Instale só Puppeteer, wkhtmltopdf, WeasyPrint ou Devbox + peers do engine.</p>
+        </article>
+        <article class="package">
+          <div class="tag">Peças</div>
+          <h3>core · controller · routes</h3>
+          <p>Monte o stack à mão: helpers Crystal, builders de model e rotas Express.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section wrap">
+      <h2>Quick start</h2>
+<pre><code># Meta-pacote (tudo)
+npm install @crystal-node/runtime
+
+# Ou só Puppeteer (+ peers do engine)
+npm install @crystal-node/engine-puppeteer @crystal-node/controller puppeteer vash</code></pre>
+      <p class="note">
+        Peers como <code>puppeteer</code> / <code>vash</code> / <code>express</code> não vêm “de graça” no meta-pacote:
+        instale os do engine que for usar. Detalhes em <a href="instalacao.html">Instalação</a>.
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>MIT · Marcelo Mourão</span>
+      <span>
+        <a href="https://github.com/msmourao/crystal-node-runtime">GitHub</a> ·
+        <a href="https://github.com/sponsors/msmourao">Sponsors</a>
+      </span>
+    </div>
+  </footer>
+  <script src="assets/site.js"></script>
+</body>
+</html>

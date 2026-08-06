@@ -1,0 +1,67 @@
+{
+  "name": "@crystal-node/core",
+  "version": "1.1.0",
+  "description": "Núcleo CrystalNode: helpers Crystal (Vash) e utilitários de chrome/suppress PDF.",
+  "license": "MIT",
+  "author": {
+    "name": "Marcelo Mourão",
+    "email": "mouraozera@gmail.com",
+    "url": "https://github.com/msmourao"
+  },
+  "keywords": [
+    "crystal-reports",
+    "crystal-node",
+    "vash",
+    "pdf",
+    "chrome"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/msmourao/crystal-node-runtime.git",
+    "directory": "packages/core"
+  },
+  "bugs": {
+    "url": "https://github.com/msmourao/crystal-node-runtime/issues"
+  },
+  "homepage": "https://github.com/msmourao/crystal-node-runtime/tree/main/packages/core#readme",
+  "funding": [
+    {
+      "type": "github",
+      "url": "https://github.com/sponsors/msmourao"
+    }
+  ],
+  "engines": {
+    "node": ">=14"
+  },
+  "main": "index.js",
+  "types": "index.d.ts",
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "lib/",
+    "README.md",
+    "LICENSE",
+    "SPONSORS.md"
+  ],
+  "exports": {
+    ".": "./index.js",
+    "./package.json": "./package.json",
+    "./pdf-chrome-suppress": "./lib/pdf-chrome-suppress.js",
+    "./crystal-functions-runtime": "./lib/crystal-functions-runtime.js",
+    "./crystal-template-runtime": "./lib/crystal-template-runtime.js"
+  },
+  "scripts": {
+    "test": "node ../../test/pdf-chrome-suppress.test.js"
+  },
+  "peerDependencies": {
+    "pdf-lib": ">=1.17"
+  },
+  "peerDependenciesMeta": {
+    "pdf-lib": {
+      "optional": true
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

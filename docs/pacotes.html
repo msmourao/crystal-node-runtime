@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pacotes · CrystalNode Runtime</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="index.html">Crystal<span>Node</span> Runtime</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Início</a></li>
+        <li><a href="instalacao.html">Instalação</a></li>
+        <li><a href="pacotes.html">Pacotes</a></li>
+        <li><a href="engines.html">Engines</a></li>
+        <li><a href="rotas.html">Rotas</a></li>
+        <li><a href="publicacao.html">Publicação npm</a></li>
+        <li><a href="https://github.com/sponsors/msmourao">Sponsor</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="wrap prose section">
+    <h1 style="font-family:var(--font-display);letter-spacing:-0.02em;margin:2.5rem 0 0.5rem;">Pacotes npm</h1>
+    <p>Todos sob o scope <code>@crystal-node</code>, versão alinhada <strong>1.1.0</strong>.</p>
+
+    <table>
+      <thead>
+        <tr><th>Pacote</th><th>Função</th><th>Puxa automaticamente</th><th>Peers (app)</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>@crystal-node/core</code></td>
+          <td>Helpers Crystal + chrome/suppress PDF</td>
+          <td>—</td>
+          <td><code>pdf-lib</code> (opcional)</td>
+        </tr>
+        <tr>
+          <td><code>@crystal-node/controller</code></td>
+          <td><code>buildReportModel</code> comercial e dotnetrequest</td>
+          <td>—</td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td><code>@crystal-node/engine-puppeteer</code></td>
+          <td>PDF via Chromium</td>
+          <td><code>core</code></td>
+          <td><code>puppeteer</code>, <code>vash</code>, <code>pdf-lib</code>*</td>
+        </tr>
+        <tr>
+          <td><code>@crystal-node/engine-wkhtmltopdf</code></td>
+          <td>PDF via wkhtmltopdf</td>
+          <td><code>core</code></td>
+          <td><code>vash</code>, <code>pdf-lib</code>*</td>
+        </tr>
+        <tr>
+          <td><code>@crystal-node/engine-weasyprint</code></td>
+          <td>PDF via WeasyPrint</td>
+          <td><code>core</code></td>
+          <td><code>vash</code>, <code>pdf-lib</code>*</td>
+        </tr>
+        <tr>
+          <td><code>@crystal-node/engine-devbox</code></td>
+          <td>PDF via <code>res.pdf</code> + crystal-controller</td>
+          <td><code>core</code>, <code>controller</code>, <code>engine-wkhtmltopdf</code></td>
+          <td><code>vash</code> (opcional)</td>
+        </tr>
+        <tr>
+          <td><code>@crystal-node/routes</code></td>
+          <td>Rotas Express a partir de pastas <code>*Report</code></td>
+          <td>—</td>
+          <td><code>express</code></td>
+        </tr>
+        <tr>
+          <td><code>@crystal-node/runtime</code></td>
+          <td>Meta-pacote (reexporta tudo; API 1.0)</td>
+          <td>todos acima</td>
+          <td>conforme o engine usado</td>
+        </tr>
+      </tbody>
+    </table>
+    <p><small>* <code>pdf-lib</code> é opcional — necessário para suppress/merge por página.</small></p>
+
+    <h2>Grafo simplificado</h2>
+<pre><code>runtime
+├── core
+├── controller
+├── engine-puppeteer ──► core
+├── engine-wkhtmltopdf ──► core
+├── engine-weasyprint ──► core
+├── engine-devbox ──► core + controller + engine-wkhtmltopdf
+└── routes</code></pre>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>MIT · Marcelo Mourão</span>
+      <span><a href="https://www.npmjs.com/org/crystal-node">npm org</a></span>
+    </div>
+  </footer>
+  <script src="assets/site.js"></script>
+</body>
+</html>
