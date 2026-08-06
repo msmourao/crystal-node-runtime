@@ -1,0 +1,54 @@
+{
+  "name": "@crystal-node/controller",
+  "version": "1.1.0",
+  "description": "Controllers CrystalNode: buildReportModel comercial e dotnetrequest.",
+  "license": "MIT",
+  "author": {
+    "name": "Marcelo Mourão",
+    "email": "mouraozera@gmail.com",
+    "url": "https://github.com/msmourao"
+  },
+  "keywords": [
+    "crystal-reports",
+    "crystal-node",
+    "controller",
+    "dotnetrequest"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/msmourao/crystal-node-runtime.git",
+    "directory": "packages/controller"
+  },
+  "bugs": {
+    "url": "https://github.com/msmourao/crystal-node-runtime/issues"
+  },
+  "homepage": "https://github.com/msmourao/crystal-node-runtime/tree/main/packages/controller#readme",
+  "funding": [
+    {
+      "type": "github",
+      "url": "https://github.com/sponsors/msmourao"
+    }
+  ],
+  "engines": {
+    "node": ">=14"
+  },
+  "main": "index.js",
+  "types": "index.d.ts",
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "lib/",
+    "README.md",
+    "LICENSE",
+    "SPONSORS.md"
+  ],
+  "exports": {
+    ".": "./index.js",
+    "./package.json": "./package.json",
+    "./report-controller-runtime": "./lib/report-controller-runtime.js",
+    "./report-controller-dotnetrequest-runtime": "./lib/report-controller-dotnetrequest-runtime.js"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

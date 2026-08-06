@@ -1,7 +1,7 @@
 'use strict';
 
 const assert = require('assert');
-const chrome = require('../lib/pdf-chrome-suppress.js');
+const chrome = require('../packages/core/lib/pdf-chrome-suppress.js');
 
 function section(expr, label) {
   return '<div class="section" data-cr-suppress-if="' + expr + '" style="min-height:20px;">' + label + '</div>';

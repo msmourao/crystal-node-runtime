@@ -1,0 +1,64 @@
+{
+  "name": "@crystal-node/engine-weasyprint",
+  "version": "1.1.0",
+  "description": "Engine PDF CrystalNode com WeasyPrint.",
+  "license": "MIT",
+  "author": {
+    "name": "Marcelo Mourão",
+    "email": "mouraozera@gmail.com",
+    "url": "https://github.com/msmourao"
+  },
+  "keywords": [
+    "crystal-node",
+    "weasyprint",
+    "pdf"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/msmourao/crystal-node-runtime.git",
+    "directory": "packages/engine-weasyprint"
+  },
+  "bugs": {
+    "url": "https://github.com/msmourao/crystal-node-runtime/issues"
+  },
+  "homepage": "https://github.com/msmourao/crystal-node-runtime/tree/main/packages/engine-weasyprint#readme",
+  "funding": [
+    {
+      "type": "github",
+      "url": "https://github.com/sponsors/msmourao"
+    }
+  ],
+  "engines": {
+    "node": ">=14"
+  },
+  "main": "index.js",
+  "types": "index.d.ts",
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "lib/",
+    "README.md",
+    "LICENSE",
+    "SPONSORS.md"
+  ],
+  "exports": {
+    ".": "./index.js",
+    "./package.json": "./package.json",
+    "./report-engine-weasyprint": "./lib/report-engine-weasyprint.js"
+  },
+  "dependencies": {
+    "@crystal-node/core": "1.1.0"
+  },
+  "peerDependencies": {
+    "vash": ">=0.12.4",
+    "pdf-lib": ">=1.17"
+  },
+  "peerDependenciesMeta": {
+    "pdf-lib": {
+      "optional": true
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

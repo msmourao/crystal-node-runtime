@@ -11,7 +11,8 @@
  *   /financeiro/extrato         -> extratoReport/controller.js
  *
  * Uso com Express:
- *   const { mountReportRoutes } = require('@crystal-node/runtime');
+ *   const { mountReportRoutes } = require('@crystal-node/routes');
+ *   // ou: require('@crystal-node/runtime')
  *   mountReportRoutes(app, { rootDir: path.join(__dirname, 'reports') });
  */
 'use strict';

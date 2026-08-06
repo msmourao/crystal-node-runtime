@@ -7,7 +7,7 @@ const {
   toRoutePath,
   discoverReportRoutes,
   mountReportRoutes
-} = require('../lib/report-routes-runtime.js');
+} = require('../packages/routes/lib/report-routes-runtime.js');
 
 const fixturesRoot = path.join(__dirname, 'fixtures', 'reports');
 

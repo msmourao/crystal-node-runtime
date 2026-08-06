@@ -1,104 +1,34 @@
 {
-  "name": "@crystal-node/runtime",
-  "version": "1.0.1",
-  "description": "Runtimes Node para relatórios migrados do Crystal Reports: controllers, funções Crystal, engines PDF (devbox, puppeteer, wkhtmltopdf, weasyprint) e rotas automáticas *Report.",
+  "name": "crystal-node-runtime-monorepo",
+  "private": true,
+  "version": "1.1.0",
+  "description": "Monorepo CrystalNode Runtime — pacotes npm @crystal-node/*",
   "license": "MIT",
   "author": {
     "name": "Marcelo Mourão",
     "email": "mouraozera@gmail.com",
     "url": "https://github.com/msmourao"
   },
-  "contributors": [
-    {
-      "name": "Marcelo Mourão",
-      "url": "https://github.com/msmourao"
-    }
-  ],
-  "keywords": [
-    "crystal-reports",
-    "crystalnode",
-    "crystal-node",
-    "reports",
-    "vash",
-    "pdf",
-    "puppeteer",
-    "wkhtmltopdf",
-    "weasyprint",
-    "devbox",
-    "express",
-    "runtime"
-  ],
   "repository": {
     "type": "git",
     "url": "git+https://github.com/msmourao/crystal-node-runtime.git"
   },
-  "bugs": {
-    "url": "https://github.com/msmourao/crystal-node-runtime/issues"
-  },
-  "homepage": "https://github.com/msmourao/crystal-node-runtime#readme",
+  "homepage": "https://msmourao.github.io/crystal-node-runtime/",
   "funding": [
     {
       "type": "github",
       "url": "https://github.com/sponsors/msmourao"
     }
   ],
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "test": "node test/pdf-chrome-suppress.test.js && node test/report-routes-runtime.test.js && node test/runtime-umbrella.test.js",
+    "pack:dry": "npm pack --dry-run -w @crystal-node/core && npm pack --dry-run -w @crystal-node/controller && npm pack --dry-run -w @crystal-node/engine-puppeteer && npm pack --dry-run -w @crystal-node/engine-wkhtmltopdf && npm pack --dry-run -w @crystal-node/engine-weasyprint && npm pack --dry-run -w @crystal-node/engine-devbox && npm pack --dry-run -w @crystal-node/routes && npm pack --dry-run -w @crystal-node/runtime",
+    "publish:all": "node scripts/publish-all.js"
+  },
   "engines": {
     "node": ">=14"
-  },
-  "main": "index.js",
-  "types": "index.d.ts",
-  "files": [
-    "index.js",
-    "index.d.ts",
-    "lib/",
-    "docs/",
-    "examples/",
-    "README.md",
-    "LICENSE",
-    "CHANGELOG.md",
-    "SPONSORS.md"
-  ],
-  "exports": {
-    ".": "./index.js",
-    "./package.json": "./package.json",
-    "./crystal-functions-runtime": "./lib/crystal-functions-runtime.js",
-    "./report-controller-runtime": "./lib/report-controller-runtime.js",
-    "./report-controller-dotnetrequest-runtime": "./lib/report-controller-dotnetrequest-runtime.js",
-    "./report-engine-devbox": "./lib/report-engine-devbox.js",
-    "./report-engine-puppeteer": "./lib/report-engine-puppeteer.js",
-    "./report-engine-wkhtmltopdf": "./lib/report-engine-wkhtmltopdf.js",
-    "./report-engine-weasyprint": "./lib/report-engine-weasyprint.js",
-    "./pdf-chrome-suppress": "./lib/pdf-chrome-suppress.js",
-    "./report-routes-runtime": "./lib/report-routes-runtime.js",
-    "./crystal-controller-runtime": "./lib/crystal-controller-runtime.js",
-    "./crystal-template-runtime": "./lib/crystal-template-runtime.js"
-  },
-  "scripts": {
-    "test": "node test/report-routes-runtime.test.js && node test/pdf-chrome-suppress.test.js",
-    "pack:dry": "npm pack --dry-run",
-    "prepublishOnly": "npm test"
-  },
-  "peerDependencies": {
-    "express": ">=4",
-    "pdf-lib": ">=1.17",
-    "puppeteer": ">=19",
-    "vash": ">=0.12.4"
-  },
-  "peerDependenciesMeta": {
-    "express": {
-      "optional": true
-    },
-    "pdf-lib": {
-      "optional": true
-    },
-    "puppeteer": {
-      "optional": true
-    },
-    "vash": {
-      "optional": true
-    }
-  },
-  "publishConfig": {
-    "access": "public"
   }
 }

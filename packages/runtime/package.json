@@ -1,0 +1,111 @@
+{
+  "name": "@crystal-node/runtime",
+  "version": "1.1.0",
+  "description": "Meta-pacote CrystalNode: reexporta core, controllers, engines PDF e rotas (compatível com a API 1.0).",
+  "license": "MIT",
+  "author": {
+    "name": "Marcelo Mourão",
+    "email": "mouraozera@gmail.com",
+    "url": "https://github.com/msmourao"
+  },
+  "contributors": [
+    {
+      "name": "Marcelo Mourão",
+      "url": "https://github.com/msmourao"
+    }
+  ],
+  "keywords": [
+    "crystal-reports",
+    "crystalnode",
+    "crystal-node",
+    "reports",
+    "vash",
+    "pdf",
+    "puppeteer",
+    "wkhtmltopdf",
+    "weasyprint",
+    "devbox",
+    "express",
+    "runtime"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/msmourao/crystal-node-runtime.git",
+    "directory": "packages/runtime"
+  },
+  "bugs": {
+    "url": "https://github.com/msmourao/crystal-node-runtime/issues"
+  },
+  "homepage": "https://github.com/msmourao/crystal-node-runtime#readme",
+  "funding": [
+    {
+      "type": "github",
+      "url": "https://github.com/sponsors/msmourao"
+    }
+  ],
+  "engines": {
+    "node": ">=14"
+  },
+  "main": "index.js",
+  "types": "index.d.ts",
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "exports/",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md",
+    "SPONSORS.md"
+  ],
+  "exports": {
+    ".": "./index.js",
+    "./package.json": "./package.json",
+    "./crystal-functions-runtime": "./exports/crystal-functions-runtime.js",
+    "./report-controller-runtime": "./exports/report-controller-runtime.js",
+    "./report-controller-dotnetrequest-runtime": "./exports/report-controller-dotnetrequest-runtime.js",
+    "./report-engine-devbox": "./exports/report-engine-devbox.js",
+    "./report-engine-puppeteer": "./exports/report-engine-puppeteer.js",
+    "./report-engine-wkhtmltopdf": "./exports/report-engine-wkhtmltopdf.js",
+    "./report-engine-weasyprint": "./exports/report-engine-weasyprint.js",
+    "./pdf-chrome-suppress": "./exports/pdf-chrome-suppress.js",
+    "./report-routes-runtime": "./exports/report-routes-runtime.js",
+    "./crystal-controller-runtime": "./exports/crystal-controller-runtime.js",
+    "./crystal-template-runtime": "./exports/crystal-template-runtime.js"
+  },
+  "dependencies": {
+    "@crystal-node/core": "1.1.0",
+    "@crystal-node/controller": "1.1.0",
+    "@crystal-node/engine-devbox": "1.1.0",
+    "@crystal-node/engine-puppeteer": "1.1.0",
+    "@crystal-node/engine-weasyprint": "1.1.0",
+    "@crystal-node/engine-wkhtmltopdf": "1.1.0",
+    "@crystal-node/routes": "1.1.0"
+  },
+  "peerDependencies": {
+    "express": ">=4",
+    "pdf-lib": ">=1.17",
+    "puppeteer": ">=19",
+    "vash": ">=0.12.4"
+  },
+  "peerDependenciesMeta": {
+    "express": {
+      "optional": true
+    },
+    "pdf-lib": {
+      "optional": true
+    },
+    "puppeteer": {
+      "optional": true
+    },
+    "vash": {
+      "optional": true
+    }
+  },
+  "scripts": {
+    "test": "node ../../test/report-routes-runtime.test.js && node ../../test/pdf-chrome-suppress.test.js",
+    "prepublishOnly": "npm test"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

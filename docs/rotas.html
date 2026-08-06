@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rotas · CrystalNode Runtime</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="index.html">Crystal<span>Node</span> Runtime</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Início</a></li>
+        <li><a href="instalacao.html">Instalação</a></li>
+        <li><a href="pacotes.html">Pacotes</a></li>
+        <li><a href="engines.html">Engines</a></li>
+        <li><a href="rotas.html">Rotas</a></li>
+        <li><a href="publicacao.html">Publicação npm</a></li>
+        <li><a href="https://github.com/sponsors/msmourao">Sponsor</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="wrap prose section">
+    <h1 style="font-family:var(--font-display);letter-spacing:-0.02em;margin:2.5rem 0 0.5rem;">Rotas automáticas</h1>
+    <p>Pacote <code>@crystal-node/routes</code> — pastas cujo nome termina em <code>Report</code> viram rotas HTTP.</p>
+
+<pre><code>npm install @crystal-node/routes express</code></pre>
+
+<pre><code>const path = require('path');
+const express = require('express');
+const { mountReportRoutes } = require('@crystal-node/routes');
+// ou: require('@crystal-node/runtime')
+
+const app = express();
+app.use(express.json({ limit: '20mb' }));
+
+mountReportRoutes(app, {
+  rootDir: path.join(__dirname, 'reports'),
+  basePath: '/reports',
+  method: 'post'
+});</code></pre>
+
+    <p>Exemplo: <code>reports/lotes/dicon/termo/cienciaReport/controller.js</code> → <code>POST /reports/lotes/dicon/termo/ciencia</code>.</p>
+    <p>Detalhes: <a href="rotas-report.md">rotas-report.md</a>.</p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>MIT · Marcelo Mourão</span>
+      <span><a href="https://github.com/msmourao/crystal-node-runtime">GitHub</a></span>
+    </div>
+  </footer>
+  <script src="assets/site.js"></script>
+</body>
+</html>

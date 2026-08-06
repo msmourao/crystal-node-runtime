@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Publicação npm · CrystalNode Runtime</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="index.html">Crystal<span>Node</span> Runtime</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Início</a></li>
+        <li><a href="instalacao.html">Instalação</a></li>
+        <li><a href="pacotes.html">Pacotes</a></li>
+        <li><a href="engines.html">Engines</a></li>
+        <li><a href="rotas.html">Rotas</a></li>
+        <li><a href="publicacao.html">Publicação npm</a></li>
+        <li><a href="https://github.com/sponsors/msmourao">Sponsor</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="wrap prose section">
+    <h1 style="font-family:var(--font-display);letter-spacing:-0.02em;margin:2.5rem 0 0.5rem;">Publicar no npm</h1>
+    <p>O repositório é um monorepo (npm workspaces). Publique na <strong>ordem de dependência</strong>.</p>
+
+    <h2>Pré-requisitos</h2>
+    <ul>
+      <li>Conta npm com acesso à org/scope <code>crystal-node</code></li>
+      <li>2FA ativo (ou granular token com bypass 2FA)</li>
+      <li>Node.js ≥ 14</li>
+    </ul>
+
+    <h2>Comandos (na raiz do repo)</h2>
+<pre><code>git checkout main
+git pull
+npm install
+npm test
+npm login</code></pre>
+
+    <h3>Opção A — script (recomendado)</h3>
+<pre><code>npm run publish:all</code></pre>
+    <p>Roda os testes e publica todos os pacotes nesta ordem:</p>
+<pre><code>@crystal-node/core
+@crystal-node/controller
+@crystal-node/engine-wkhtmltopdf
+@crystal-node/engine-puppeteer
+@crystal-node/engine-weasyprint
+@crystal-node/engine-devbox
+@crystal-node/routes
+@crystal-node/runtime</code></pre>
+
+    <h3>Opção B — manual</h3>
+<pre><code>npm publish -w @crystal-node/core --access public
+npm publish -w @crystal-node/controller --access public
+npm publish -w @crystal-node/engine-wkhtmltopdf --access public
+npm publish -w @crystal-node/engine-puppeteer --access public
+npm publish -w @crystal-node/engine-weasyprint --access public
+npm publish -w @crystal-node/engine-devbox --access public
+npm publish -w @crystal-node/routes --access public
+npm publish -w @crystal-node/runtime --access public</code></pre>
+
+    <h2>GitHub Pages</h2>
+    <p>
+      Este site HTML vive em <code>/docs</code>. No GitHub:
+      Settings → Pages → Source: Deploy from branch → Branch <code>main</code> → folder <code>/docs</code>.
+    </p>
+    <p>URL esperada: <code>https://msmourao.github.io/crystal-node-runtime/</code></p>
+
+    <h2>Tag</h2>
+<pre><code>git tag v1.1.0
+git push origin main --tags</code></pre>
+
+    <p class="note">
+      Não dá para republicar a mesma versão. Para correções, faça bump (ex.: 1.1.1) em todos os
+      <code>package.json</code> dos pacotes afetados e publique de novo.
+    </p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>MIT · Marcelo Mourão</span>
+      <span><a href="https://www.npmjs.com/org/crystal-node">npm org</a></span>
+    </div>
+  </footer>
+  <script src="assets/site.js"></script>
+</body>
+</html>

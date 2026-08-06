@@ -53,7 +53,7 @@ function replacePdfChromeSpan(html, id, className) {
 
 function convertPdfChromeForWeasyprint(html) {
     try {
-        return require('./pdf-chrome-suppress').convertPdfChromeMarkers(html, 'weasyprint');
+        return require('@crystal-node/core/pdf-chrome-suppress').convertPdfChromeMarkers(html, 'weasyprint');
     } catch (e) {
         if (!html) return html;
         let out = String(html);
@@ -121,12 +121,12 @@ function buildWeasyPageCss(pdfIn, hasHeader, hasFooter) {
 
 function loadPdfChromeSuppress() {
     try {
-        return require('./pdf-chrome-suppress');
+        return require('@crystal-node/core/pdf-chrome-suppress');
     } catch (e) {
         try {
             return require('@crystal-node/runtime/pdf-chrome-suppress');
         } catch (e2) {
-            e.message = 'report-engine-weasyprint: pdf-chrome-suppress.js nao encontrado ao lado do engine. ' + e.message;
+            e.message = 'report-engine-weasyprint: precisa de @crystal-node/core (pdf-chrome-suppress). ' + e.message;
             throw e;
         }
     }

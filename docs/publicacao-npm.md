@@ -1,99 +1,47 @@
-# Publicar `@crystal-node/runtime` no npm
+# Publicar pacotes `@crystal-node/*` no npm
 
-**Nome do pacote:** `@crystal-node/runtime`  
-(= scope `crystal-node` + nome `runtime`)
+O repo é um **monorepo** (npm workspaces). A raiz não é publicada; cada pasta em `packages/` é um pacote.
 
-**Repositório GitHub alvo:** `https://github.com/msmourao/crystal-node-runtime`
+Versão alinhada atual: **1.1.0**
 
-## Criar o repositório com o nome correto
+## Ordem de publish
 
-1. Crie o repo vazio `https://github.com/msmourao/crystal-node-runtime`
-2. Copie **todo** o conteúdo desta pasta para lá (ver [copiar-para-repo.md](./copiar-para-repo.md))
-3. Ative **GitHub Sponsors** no perfil `msmourao` (o ficheiro `.github/FUNDING.yml` já aponta para aí)
-4. Publique no npm (abaixo)
+1. `@crystal-node/core`
+2. `@crystal-node/controller`
+3. `@crystal-node/engine-wkhtmltopdf`
+4. `@crystal-node/engine-puppeteer`
+5. `@crystal-node/engine-weasyprint`
+6. `@crystal-node/engine-devbox`
+7. `@crystal-node/routes`
+8. `@crystal-node/runtime` (meta-pacote por último)
 
-## Pré-requisitos
-
-1. Conta no [npmjs.com](https://www.npmjs.com/)
-2. Scope/organização npm **`crystal-node`** (necessário para publicar `@crystal-node/...`)
-3. Node.js **>= 14**
-4. Sponsors (opcional mas recomendado): https://github.com/sponsors/msmourao
-
-Criar organização no npm: https://www.npmjs.com/org/create
-
-## Checklist antes do primeiro publish
+## Comandos
 
 ```bash
-cd crystal-node-runtime   # raiz do repo novo
+cd crystal-node-runtime
+npm install
 npm test
-npm run pack:dry
 npm login
+npm run publish:all
 ```
 
-Confirme:
-
-- `"name"` = `@crystal-node/runtime`
-- `"version"` em `package.json` (atual: `1.0.0`)
-- `repository` / `homepage` / `bugs` / `funding` apontam para `msmourao/crystal-node-runtime`
-- `.github/FUNDING.yml` → `github: msmourao`
-
-## Publicar
+Manual:
 
 ```bash
-npm publish --access public
+npm publish -w @crystal-node/core --access public
+npm publish -w @crystal-node/controller --access public
+npm publish -w @crystal-node/engine-wkhtmltopdf --access public
+npm publish -w @crystal-node/engine-puppeteer --access public
+npm publish -w @crystal-node/engine-weasyprint --access public
+npm publish -w @crystal-node/engine-devbox --access public
+npm publish -w @crystal-node/routes --access public
+npm publish -w @crystal-node/runtime --access public
 ```
 
-`publishConfig.access` já está `public`.
+## GitHub Pages
 
-## Depois do publish
+Pasta `docs/` com `index.html` e páginas HTML. Em Settings → Pages, escolha branch `main` e folder `/docs`.
 
-```bash
-npm install @crystal-node/runtime
-```
+## Consumo
 
-Tag Git sugerida:
-
-```bash
-git tag v1.0.0
-git push origin main --tags
-```
-
-## Versionamento (SemVer)
-
-| Mudança | Versão |
-|---|---|
-| Correção compatível | patch (`1.1.x`) |
-| Nova API compatível | minor (`1.x.0`) |
-| Quebra de contrato model/controller | major (`x.0.0`) |
-
-```bash
-npm version patch
-npm publish --access public
-git push && git push --tags
-```
-
-## O que entra no tarball
-
-Campo `"files"` do `package.json`:
-
-- `index.js`, `index.d.ts`, `lib/`
-- `docs/`, `examples/`, `README.md`, `LICENSE`, `CHANGELOG.md`, `SPONSORS.md`
-
-**Não** entram: `test/`, `.github/` (Sponsors continua no GitHub via `FUNDING.yml` no repo).
-
-Peers (`puppeteer`, `vash`, `express`, `pdf-lib`) **não** são empacotados — a app hospedeira instala conforme [engines-pdf.md](./engines-pdf.md).
-
-## Consumo a partir do Git
-
-```bash
-npm install git+https://github.com/msmourao/crystal-node-runtime.git
-```
-
-## Checklist final
-
-1. Repo `msmourao/crystal-node-runtime` com **esta pasta como raiz**
-2. `npm test` verde; `npm run pack:dry` ok
-3. Scope npm `crystal-node` criado; conta com direito de publish
-4. `npm login` → `npm publish --access public`
-5. `git tag v1.0.0 && git push origin main --tags`
-6. Confirmar https://www.npmjs.com/package/@crystal-node/runtime e botão **Sponsor** no GitHub
+Ver [instalacao.html](./instalacao.html) ou o README da raiz.

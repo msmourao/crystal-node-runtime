@@ -18,8 +18,9 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: ${{ matrix.node-version }}
-      # Pacote sem dependencies de produção; peers ficam na app hospedeira.
+      - name: Install workspaces
+        run: npm install
       - name: Test
         run: npm test
       - name: Pack dry-run
-        run: npm pack --dry-run
+        run: npm run pack:dry

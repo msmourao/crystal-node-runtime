@@ -1,41 +1,28 @@
-# Contributing
+# Contribuindo
 
-Obrigado por contribuir com `@crystal-node/runtime`.
-
-## Desenvolvimento
+## Setup
 
 ```bash
-git clone https://github.com/msmourao/crystal-node-runtime.git
-cd crystal-node-runtime
+npm install
 npm test
 ```
 
-Não há dependências de produção obrigatórias; peers (`puppeteer`, `vash`, `express`, `pdf-lib`) são da app hospedeira.
+O repositório usa **npm workspaces**. O código publicável está em `packages/*`.
 
-## Escopo deste repositório
+## Estrutura
 
-Inclui apenas o **runtime Node** (controllers, funções Crystal, engines PDF, rotas).
+- `packages/core` — helpers Crystal + pdf-chrome-suppress
+- `packages/controller` — builders de model
+- `packages/engine-*` — engines PDF
+- `packages/routes` — rotas Express
+- `packages/runtime` — meta-pacote (reexports)
+- `docs/*.html` — site GitHub Pages
+- `test/` — testes do monorepo
 
-Não inclui:
+## Antes do PR
 
-- gerador `.rpt` → Node (`crystal-node-generator`)
-- CrystalNode Studio
+1. `npm test` verde
+2. `npm run pack:dry` ok
+3. Atualizar CHANGELOG se a API mudar
 
-## Pull requests
-
-1. Branch a partir de `main`
-2. Inclua ou atualize testes em `test/` quando alterar comportamento
-3. Rode `npm test`
-4. Descreva o impacto por engine (devbox / puppeteer / wkhtmltopdf / weasyprint) se for o caso
-
-## Reportar bugs
-
-Abra uma issue com:
-
-- engine usado
-- trecho de HTML de header/footer se for chrome
-- páginas PNG original × gerado quando possível
-
-## Apoiar o projeto
-
-https://github.com/sponsors/msmourao — detalhes em [SPONSORS.md](./SPONSORS.md).
+Não há dependências de produção obrigatórias nos peers pesados (`puppeteer`, etc.) — ficam na app hospedeira.

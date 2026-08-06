@@ -1,0 +1,64 @@
+{
+  "name": "@crystal-node/routes",
+  "version": "1.1.0",
+  "description": "Descoberta e montagem automática de rotas Express a partir de pastas *Report.",
+  "license": "MIT",
+  "author": {
+    "name": "Marcelo Mourão",
+    "email": "mouraozera@gmail.com",
+    "url": "https://github.com/msmourao"
+  },
+  "keywords": [
+    "crystal-node",
+    "express",
+    "routes",
+    "reports"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/msmourao/crystal-node-runtime.git",
+    "directory": "packages/routes"
+  },
+  "bugs": {
+    "url": "https://github.com/msmourao/crystal-node-runtime/issues"
+  },
+  "homepage": "https://github.com/msmourao/crystal-node-runtime/tree/main/packages/routes#readme",
+  "funding": [
+    {
+      "type": "github",
+      "url": "https://github.com/sponsors/msmourao"
+    }
+  ],
+  "engines": {
+    "node": ">=14"
+  },
+  "main": "index.js",
+  "types": "index.d.ts",
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "lib/",
+    "README.md",
+    "LICENSE",
+    "SPONSORS.md"
+  ],
+  "exports": {
+    ".": "./index.js",
+    "./package.json": "./package.json",
+    "./report-routes-runtime": "./lib/report-routes-runtime.js"
+  },
+  "scripts": {
+    "test": "node ../../test/report-routes-runtime.test.js"
+  },
+  "peerDependencies": {
+    "express": ">=4"
+  },
+  "peerDependenciesMeta": {
+    "express": {
+      "optional": true
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

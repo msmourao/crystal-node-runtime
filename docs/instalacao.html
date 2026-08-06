@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Instalação · CrystalNode Runtime</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="index.html">Crystal<span>Node</span> Runtime</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Início</a></li>
+        <li><a href="instalacao.html">Instalação</a></li>
+        <li><a href="pacotes.html">Pacotes</a></li>
+        <li><a href="engines.html">Engines</a></li>
+        <li><a href="rotas.html">Rotas</a></li>
+        <li><a href="publicacao.html">Publicação npm</a></li>
+        <li><a href="https://github.com/sponsors/msmourao">Sponsor</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="wrap prose section">
+    <h1 style="font-family:var(--font-display);letter-spacing:-0.02em;margin:2.5rem 0 0.5rem;">Instalação no projeto</h1>
+    <p>Há dois caminhos: meta-pacote (tudo) ou pacotes individuais (recomendado em produção enxuta).</p>
+
+    <h2>1) Meta-pacote</h2>
+<pre><code>npm install @crystal-node/runtime</code></pre>
+    <p>Isso puxa automaticamente <code>core</code>, <code>controller</code>, todos os engines e <code>routes</code>.</p>
+    <p>Ainda assim, instale os <strong>peers do engine</strong> que for usar:</p>
+<pre><code># Puppeteer
+npm install puppeteer vash
+# + pdf-lib se usar suppress/merge por página
+
+# wkhtmltopdf
+npm install vash
+# + binário wkhtmltopdf no PATH
+
+# WeasyPrint
+npm install vash pdf-lib
+# + WeasyPrint no SO
+
+# Rotas Express
+npm install express
+
+# Devbox (res.pdf) — em geral só o runtime</code></pre>
+
+    <h2>2) Instalação individual (recomendada)</h2>
+    <p>Instale só o que o relatório precisa. Dependências <code>@crystal-node/*</code> internas vêm sozinhas.</p>
+
+    <h3>Puppeteer</h3>
+<pre><code>npm install @crystal-node/engine-puppeteer @crystal-node/controller puppeteer vash
+# opcional:
+npm install pdf-lib</code></pre>
+<pre><code>const { reportControllerDotnetrequest } = require('@crystal-node/controller');
+const { crystalFunctionsRuntime } = require('@crystal-node/core'); // já vem com o engine
+const reportEngine = require('@crystal-node/engine-puppeteer');
+
+const model = reportControllerDotnetrequest.buildReportModel(
+  req, __dirname, crystalFunctionsRuntime
+);
+await reportEngine.renderReportPdf(model, res, {
+  reportDir: __dirname,
+  pdf: { marginTop: 28, marginBottom: 14 }
+});</code></pre>
+
+    <h3>Devbox</h3>
+<pre><code>npm install @crystal-node/engine-devbox</code></pre>
+    <p>Puxa <code>core</code>, <code>controller</code> e <code>engine-wkhtmltopdf</code> (fallback de suppress).</p>
+
+    <h3>wkhtmltopdf</h3>
+<pre><code>npm install @crystal-node/engine-wkhtmltopdf @crystal-node/controller vash</code></pre>
+
+    <h3>WeasyPrint</h3>
+<pre><code>npm install @crystal-node/engine-weasyprint @crystal-node/controller vash pdf-lib</code></pre>
+
+    <h3>Só rotas</h3>
+<pre><code>npm install @crystal-node/routes express</code></pre>
+
+    <h2>O que NÃO precisa instalar à mão</h2>
+    <table>
+      <thead>
+        <tr><th>Você instala</th><th>Já vem junto</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>@crystal-node/engine-puppeteer</code></td>
+          <td><code>@crystal-node/core</code></td>
+        </tr>
+        <tr>
+          <td><code>@crystal-node/engine-devbox</code></td>
+          <td><code>core</code>, <code>controller</code>, <code>engine-wkhtmltopdf</code></td>
+        </tr>
+        <tr>
+          <td><code>@crystal-node/runtime</code></td>
+          <td>todos os pacotes <code>@crystal-node/*</code> desta família</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p class="note">
+      Se fizer <code>require</code> de um engine sem o peer (ex.: Puppeteer sem <code>puppeteer</code>),
+      a falha só ocorre na hora de gerar o PDF — com mensagem pedindo o pacote.
+    </p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>MIT · Marcelo Mourão</span>
+      <span><a href="https://github.com/msmourao/crystal-node-runtime">GitHub</a></span>
+    </div>
+  </footer>
+  <script src="assets/site.js"></script>
+</body>
+</html>

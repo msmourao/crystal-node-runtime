@@ -1,6 +1,8 @@
 // Compatibility wrapper. New code should compose:
-//   report-controller-dotnetrequest-runtime.js + crystal-functions-runtime.js + report-engine-devbox.js
-const controllerRuntime = require('./report-controller-dotnetrequest-runtime.js');
+//   @crystal-node/controller + @crystal-node/core + @crystal-node/engine-devbox
+'use strict';
+
+const controllerRuntime = require('@crystal-node/controller/report-controller-dotnetrequest-runtime');
 const devboxEngine = require('./report-engine-devbox.js');
 
 async function renderReportPdf(req, res, options) {

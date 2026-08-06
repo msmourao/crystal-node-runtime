@@ -3,31 +3,32 @@
  *
  * Coloque em: <suaApp>/.../meuRelatorioReport/controller.js
  *
- * Dependencias na app hospedeira (escolha UM engine):
- *   Devbox:      npm install @crystal-node/runtime
- *                (precisa de res.pdf no framework)
- *   Puppeteer:   npm install @crystal-node/runtime puppeteer vash
- *                (+ pdf-lib se usar suppress por pagina)
- *   wkhtmltopdf: npm install @crystal-node/runtime vash
- *                + binario wkhtmltopdf no PATH
- *   WeasyPrint:  npm install @crystal-node/runtime vash pdf-lib
- *                + Python/WeasyPrint no sistema
+ * Dependencias na app hospedeira (escolha UM caminho):
  *
- * Docs: README.md · docs/engines-pdf.md · docs/migracao-manual.md
+ *   Meta-pacote:
+ *     npm install @crystal-node/runtime puppeteer vash
+ *
+ *   Individual (Puppeteer):
+ *     npm install @crystal-node/engine-puppeteer @crystal-node/controller puppeteer vash
+ *
+ *   Devbox:
+ *     npm install @crystal-node/engine-devbox
+ *
+ * Docs HTML: docs/instalacao.html
  */
 'use strict';
 
-const {
-  reportControllerDotnetrequest,
-  crystalFunctionsRuntime,
-  reportEnginePuppeteer
-  // reportEngineDevbox,
-  // reportEngineWkhtmltopdf,
-  // reportEngineWeasyprint
-} = require('@crystal-node/runtime');
+// --- individual ---
+const { reportControllerDotnetrequest } = require('@crystal-node/controller');
+const { crystalFunctionsRuntime } = require('@crystal-node/core');
+const reportEnginePuppeteer = require('@crystal-node/engine-puppeteer');
 
-// Alternativa com subpath:
-// const reportEngine = require('@crystal-node/runtime/report-engine-puppeteer');
+// --- equivalente via meta-pacote ---
+// const {
+//   reportControllerDotnetrequest,
+//   crystalFunctionsRuntime,
+//   reportEnginePuppeteer
+// } = require('@crystal-node/runtime');
 
 module.exports = async function (req, res) {
   const reportDir = __dirname;

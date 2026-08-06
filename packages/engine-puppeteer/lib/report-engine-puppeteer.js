@@ -75,7 +75,7 @@ function replacePdfChromeSpan(html, id, className) {
 
 function convertPdfChromeForPuppeteer(html) {
     try {
-        return require('./pdf-chrome-suppress').convertPdfChromeMarkers(html, 'puppeteer');
+        return require('@crystal-node/core/pdf-chrome-suppress').convertPdfChromeMarkers(html, 'puppeteer');
     } catch (e) {
         if (!html) return html;
         let out = String(html);
@@ -450,12 +450,12 @@ function sendPdfResponse(res, buffer) {
 
 function loadPdfChromeSuppress() {
     try {
-        return require('./pdf-chrome-suppress');
+        return require('@crystal-node/core/pdf-chrome-suppress');
     } catch (e) {
         try {
             return require('@crystal-node/runtime/pdf-chrome-suppress');
         } catch (e2) {
-            e.message = 'report-engine-puppeteer: pdf-chrome-suppress.js nao encontrado ao lado do engine. ' + e.message;
+            e.message = 'report-engine-puppeteer: precisa de @crystal-node/core (pdf-chrome-suppress). ' + e.message;
             throw e;
         }
     }

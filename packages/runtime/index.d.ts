@@ -53,6 +53,7 @@ export const reportEngineWkhtmltopdf: any;
 export const reportEngineWeasyprint: any;
 export const pdfChromeSuppress: any;
 export const reportRoutes: any;
+export const crystalControllerRuntime: any;
 
 export function buildReportModel(...args: any[]): any;
 export function buildDotnetrequestReportModel(...args: any[]): any;
